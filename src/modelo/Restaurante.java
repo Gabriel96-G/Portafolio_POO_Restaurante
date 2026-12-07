@@ -1,10 +1,13 @@
+package modelo;
+
+import vista.ImpresoraRecibos;
 
 public class Restaurante {
 
     // Atributos
     private String nombre;
 
-    // Agregación: estos objetos se crean fuera de Restaurante.
+    // Agregación: estos objetos se crean fuera de modelo.Restaurante.
     private Producto[] productos;
     private Mesa[] mesas;
     private Pedido[] pedidos;
@@ -111,7 +114,7 @@ public class Restaurante {
     }
 
     // Dependencia:
-    // Restaurante utiliza ImpresoraRecibos como parámetro.
+    // modelo.Restaurante utiliza vista.ImpresoraRecibos como parámetro.
     public void imprimirRecibo(Pedido pedido,
                                ImpresoraRecibos impresora) {
 

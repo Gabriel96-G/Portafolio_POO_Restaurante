@@ -22,23 +22,29 @@ a Objetos mediante un sistema de gestión de pedidos para restaurante.
 
 ## Clases Java
 
+
 - Main
-- Restaurante
-- Producto
-- Mesa
-- Pedido
-- DetallePedido
-- ImpresoraRecibos
+- modelo.Restaurante
+- modelo.Producto
+- modelo.Mesa
+- modelo.Pedido
+- modelo.DetallePedido
+- vista.ImpresoraRecibos
+- vista.VistaRestaurante
+- controlador.ControladorRestaurante
+- excepciones.PedidoInvalidoException
+- excepciones.PersistenciaException
+
 
 ## Conceptos aplicados
 
 - Abstracción: modelado de entidades del restaurante.
 - Encapsulamiento: atributos privados y métodos públicos.
 - Modularidad: responsabilidades separadas por clases.
-- Agregación: Restaurante con Producto, Mesa y Pedido.
-- Composición: Pedido con DetallePedido.
-- Asociación: Pedido con Mesa y DetallePedido con Producto.
-- Dependencia: Restaurante utiliza ImpresoraRecibos.
+- Agregación: modelo.Restaurante con modelo.Producto, modelo.Mesa y modelo.Pedido.
+- Composición: modelo.Pedido con modelo.DetallePedido.
+- Asociación: modelo.Pedido con modelo.Mesa y modelo.DetallePedido con modelo.Producto.
+- Dependencia: modelo.Restaurante utiliza vista.ImpresoraRecibos.
 
 ## Ejecución
 

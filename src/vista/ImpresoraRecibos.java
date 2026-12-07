@@ -1,7 +1,10 @@
+package vista;
+
+import modelo.Pedido;
 
 public class ImpresoraRecibos {
 
-    // Recibe un Pedido para mostrar su recibo.
+    // Recibe un modelo.Pedido para mostrar su recibo.
     public void imprimirPedido(Pedido pedido) {
 
         if (pedido == null) {

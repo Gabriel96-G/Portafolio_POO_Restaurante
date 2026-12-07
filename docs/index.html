@@ -315,7 +315,7 @@
             </p>
 
             <p>
-                Ejemplo: Producto contiene
+                Ejemplo: modelo.Producto contiene
                 código, nombre y precio.
             </p>
 
@@ -356,8 +356,8 @@
             <h3>Agregación</h3>
 
             <p>
-                Restaurante registra objetos
-                Producto, Mesa y Pedido
+                modelo.Restaurante registra objetos
+                modelo.Producto, modelo.Mesa y modelo.Pedido
                 creados independientemente.
             </p>
 
@@ -368,9 +368,9 @@
             <h3>Composición</h3>
 
             <p>
-                Pedido crea y administra
+                modelo.Pedido crea y administra
                 sus propios objetos
-                DetallePedido.
+                modelo.DetallePedido.
             </p>
 
         </div>
@@ -380,8 +380,8 @@
             <h3>Dependencia</h3>
 
             <p>
-                Restaurante utiliza
-                ImpresoraRecibos cuando
+                modelo.Restaurante utiliza
+                vista.ImpresoraRecibos cuando
                 necesita mostrar un recibo.
             </p>
 
@@ -392,10 +392,10 @@
             <h3>Asociación</h3>
 
             <p>
-                Pedido mantiene una referencia
-                a Mesa y DetallePedido
+                modelo.Pedido mantiene una referencia
+                a modelo.Mesa y modelo.DetallePedido
                 mantiene una referencia
-                a Producto.
+                a modelo.Producto.
             </p>
 
         </div>
@@ -421,9 +421,9 @@
     <h3>Clases representadas</h3>
 
     <p>
-        Restaurante, Producto, Mesa,
-        Pedido, DetallePedido
-        e ImpresoraRecibos.
+        modelo.Restaurante, modelo.Producto, modelo.Mesa,
+        modelo.Pedido, modelo.DetallePedido
+        e vista.ImpresoraRecibos.
     </p>
 
     <!-- IMAGEN EXPORTADA DESDE DRAW.IO -->
@@ -442,8 +442,8 @@
 
     <p>
         El rombo negro representa
-        la composición entre Pedido
-        y DetallePedido.
+        la composición entre modelo.Pedido
+        y modelo.DetallePedido.
     </p>
 
     <p>
@@ -478,8 +478,8 @@
         <h3>Paso 1. Crear objetos</h3>
 
         <p>
-            Se crean objetos Restaurante,
-            Producto y Mesa utilizando
+            Se crean objetos modelo.Restaurante,
+            modelo.Producto y modelo.Mesa utilizando
             sus respectivos constructores.
         </p>
 
@@ -514,9 +514,9 @@
         <h3>Paso 4. Calcular el total</h3>
 
         <p>
-            DetallePedido calcula
+            modelo.DetallePedido calcula
             el subtotal de cada producto.
-            Pedido suma los subtotales
+            modelo.Pedido suma los subtotales
             y obtiene el importe final.
         </p>
 
@@ -527,8 +527,8 @@
         <h3>Paso 5. Mostrar recibos</h3>
 
         <p>
-            ImpresoraRecibos utiliza
-            la información de Pedido
+            vista.ImpresoraRecibos utiliza
+            la información de modelo.Pedido
             para mostrar el resumen
             en la consola.
         </p>
@@ -590,31 +590,38 @@
     <h3>Organización del proyecto</h3>
 
     <p>
-        El proyecto contiene siete
-        archivos Java:
+        El proyecto contiene once
+        archivos Java organizados
+        en paquetes:
     </p>
+
 
     <ul>
         <li>Main.java</li>
-        <li>Restaurante.java</li>
-        <li>Producto.java</li>
-        <li>Mesa.java</li>
-        <li>Pedido.java</li>
-        <li>DetallePedido.java</li>
-        <li>ImpresoraRecibos.java</li>
+        <li>modelo.Restaurante.java</li>
+        <li>modelo.Producto.java</li>
+        <li>modelo.Mesa.java</li>
+        <li>modelo.Pedido.java</li>
+        <li>modelo.DetallePedido.java</li>
+        <li>vista.ImpresoraRecibos.java</li>
+        <li>vista.VistaRestaurante.java</li>
+        <li>controlador.ControladorRestaurante.java</li>
+        <li>excepciones.PedidoInvalidoException.java</li>
+        <li>excepciones.PersistenciaException.java</li>
     </ul>
+
 
     <h3>Uso de arreglos</h3>
 
     <p>
-        Restaurante utiliza arreglos
+        modelo.Restaurante utiliza arreglos
         para registrar productos,
         mesas y pedidos.
     </p>
 
     <p>
-        Pedido utiliza un arreglo
-        de objetos DetallePedido
+        modelo.Pedido utiliza un arreglo
+        de objetos modelo.DetallePedido
         para almacenar los productos
         solicitados.
     </p>
@@ -699,8 +706,8 @@ public void setPrecio(double precio) {
     <h3>7.2 Agregación</h3>
 
     <p>
-        Restaurante registra un objeto
-        Producto que fue creado
+        modelo.Restaurante registra un objeto
+        modelo.Producto que fue creado
         independientemente.
     </p>
 
@@ -711,26 +718,26 @@ cantidadProductos++;</code></pre>
     <h3>7.3 Composición</h3>
 
     <p>
-        Pedido crea internamente
-        sus objetos DetallePedido.
+        modelo.Pedido crea internamente
+        sus objetos modelo.DetallePedido.
     </p>
 
     <pre><code>detalles[cantidadDetalles] =
-    new DetallePedido(producto, cantidad);
+    new modelo.DetallePedido(producto, cantidad);
 
 cantidadDetalles++;</code></pre>
 
     <h3>7.4 Dependencia</h3>
 
     <p>
-        Restaurante utiliza
-        ImpresoraRecibos como parámetro
+        modelo.Restaurante utiliza
+        vista.ImpresoraRecibos como parámetro
         para imprimir un pedido.
     </p>
 
     <pre><code>public void imprimirRecibo(
-        Pedido pedido,
-        ImpresoraRecibos impresora) {
+        modelo.Pedido pedido,
+        vista.ImpresoraRecibos impresora) {
 
     if (impresora != null) {
         impresora.imprimirPedido(pedido);
@@ -740,7 +747,7 @@ cantidadDetalles++;</code></pre>
     <h3>7.5 Cálculo del subtotal</h3>
 
     <p>
-        DetallePedido calcula
+        modelo.DetallePedido calcula
         el subtotal de un producto.
     </p>
 
@@ -751,7 +758,7 @@ cantidadDetalles++;</code></pre>
     <h3>7.6 Cálculo del total</h3>
 
     <p>
-        Pedido suma los subtotales
+        modelo.Pedido suma los subtotales
         de sus detalles registrados.
     </p>
 

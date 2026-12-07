@@ -1,3 +1,4 @@
+package modelo;
 
 public class Pedido {
 
@@ -39,7 +40,7 @@ public class Pedido {
             return "No se pueden agregar más detalles al pedido.";
         }
 
-        // Composición: el Pedido crea sus propios DetallePedido.
+        // Composición: el modelo.Pedido crea sus propios modelo.DetallePedido.
         detalles[cantidadDetalles] =
                 new DetallePedido(producto, cantidad);
 

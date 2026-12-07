@@ -1,3 +1,15 @@
+import modelo.Mesa;
+import modelo.Pedido;
+import modelo.Producto;
+import modelo.Restaurante;
+import vista.ImpresoraRecibos;
+import controlador.ControladorRestaurante;
+import vista.VistaRestaurante;
+import dao.ConexionBD;
+import excepciones.PersistenciaException;
+import java.sql.Connection;
+import java.sql.SQLException;
+
 
 public class Main {
 
@@ -5,9 +17,29 @@ public class Main {
 
         System.out.println("===== PORTAFOLIO POO: RESTAURANTE =====");
 
+        try (Connection conexion = ConexionBD.obtenerConexion()) {
+
+            System.out.println("Conexión JDBC con MySQL exitosa.");
+
+        } catch (PersistenciaException | SQLException e) {
+
+            System.out.println("No se pudo conectar a MySQL.");
+        }
+
+
         // Crear el restaurante
         Restaurante restaurante =
                 new Restaurante("Sabores de Heredia");
+
+
+        // Crear el controlador MVC
+        ControladorRestaurante controlador =
+                new ControladorRestaurante(restaurante);
+
+        // Crear la vista MVC
+        VistaRestaurante vista =
+                new VistaRestaurante();
+
 
         // Crear productos
         Producto hamburguesa =
@@ -19,33 +51,44 @@ public class Main {
         Producto casado =
                 new Producto(3, "Casado", 4000);
 
+
+
+
         // Crear mesas
         Mesa mesa1 = new Mesa(1);
         Mesa mesa2 = new Mesa(2);
 
         // Agregación:
         // Los productos y las mesas se crean
-        // independientemente del Restaurante.
+        // independientemente del modelo.Restaurante.
 
-        System.out.println(
-                restaurante.registrarProducto(hamburguesa)
+
+        vista.mostrarMensaje(
+                controlador.registrarProducto(hamburguesa)
         );
 
-        System.out.println(
-                restaurante.registrarProducto(jugo)
+
+
+        vista.mostrarMensaje(
+                controlador.registrarProducto(jugo)
         );
 
-        System.out.println(
-                restaurante.registrarProducto(casado)
+
+        vista.mostrarMensaje(
+                controlador.registrarProducto(casado)
         );
 
-        System.out.println(
-                restaurante.registrarMesa(mesa1)
+
+        vista.mostrarMensaje(
+                controlador.registrarMesa(mesa1)
         );
 
-        System.out.println(
-                restaurante.registrarMesa(mesa2)
+
+
+        vista.mostrarMensaje(
+                controlador.registrarMesa(mesa2)
         );
+
 
         restaurante.mostrarCatalogo();
 
@@ -67,8 +110,8 @@ public class Main {
                 pedido1.agregarProducto(casado, 0)
         );
 
-        System.out.println(
-                restaurante.registrarPedido(pedido1)
+        vista.mostrarMensaje(
+                controlador.registrarPedido(pedido1)
         );
 
         // Crear segundo pedido
@@ -80,16 +123,18 @@ public class Main {
                 pedido2.agregarProducto(casado, 1)
         );
 
-        System.out.println(
-                restaurante.registrarPedido(pedido2)
+
+        vista.mostrarMensaje(
+                controlador.registrarPedido(pedido2)
         );
+
 
         // Mostrar mesas y pedidos
         restaurante.mostrarMesas();
         restaurante.mostrarPedidos();
 
         // Dependencia:
-        // Restaurante utiliza ImpresoraRecibos.
+        // modelo.Restaurante utiliza vista.ImpresoraRecibos.
         ImpresoraRecibos impresora =
                 new ImpresoraRecibos();
 
