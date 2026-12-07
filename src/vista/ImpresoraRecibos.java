@@ -15,7 +15,7 @@ public class ImpresoraRecibos {
 
             System.out.println("===== RECIBO =====");
 
-            pedido.mostrarPedido();
+            new VistaRestaurante().mostrarPedido(pedido);
 
             System.out.println("==================");
         }

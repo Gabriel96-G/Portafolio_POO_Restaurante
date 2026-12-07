@@ -92,7 +92,7 @@ public class Main {
         );
 
 
-        restaurante.mostrarCatalogo();
+        vista.mostrarCatalogo(restaurante);
 
         // Crear primer pedido
         mesa1.ocuparMesa();
@@ -147,15 +147,14 @@ public class Main {
 
 
         // Mostrar mesas y pedidos
-        restaurante.mostrarMesas();
-        restaurante.mostrarPedidos();
+        vista.mostrarMesas(restaurante);
+        vista.mostrarPedidos(restaurante);
 
-        // Dependencia:
-        // modelo.Restaurante utiliza vista.ImpresoraRecibos.
+        // Imprimir el recibo desde la capa Vista.
         ImpresoraRecibos impresora =
                 new ImpresoraRecibos();
 
-        restaurante.imprimirRecibo(pedido1, impresora);
+        impresora.imprimirPedido(pedido1);
 
         // Pruebas de verificación
         System.out.println("===== VERIFICACIÓN =====");

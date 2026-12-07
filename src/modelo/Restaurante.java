@@ -40,6 +40,51 @@ public class Restaurante {
         this.nombre = nombre;
     }
 
+    // Consultar la cantidad de productos registrados
+    public int getCantidadProductos() {
+        return cantidadProductos;
+    }
+
+    // Consultar un producto por su posición
+    public Producto getProducto(int indice) {
+        if (indice < 0 || indice >= cantidadProductos) {
+            return null;
+        }
+
+        return productos[indice];
+    }
+
+
+    // Consultar la cantidad de mesas registradas
+    public int getCantidadMesas() {
+        return cantidadMesas;
+    }
+
+    // Consultar una mesa por su posición
+    public Mesa getMesa(int indice) {
+        if (indice < 0 || indice >= cantidadMesas) {
+            return null;
+        }
+
+        return mesas[indice];
+    }
+
+
+    // Consultar la cantidad de pedidos registrados
+    public int getCantidadPedidos() {
+        return cantidadPedidos;
+    }
+
+    // Consultar un pedido por su posición
+    public Pedido getPedido(int indice) {
+        if (indice < 0 || indice >= cantidadPedidos) {
+            return null;
+        }
+
+        return pedidos[indice];
+    }
+
+
     // Registrar producto
     public String registrarProducto(Producto producto) {
 
@@ -103,6 +148,7 @@ public class Restaurante {
         }
     }
 
+
     // Mostrar pedidos
     public void mostrarPedidos() {
 
@@ -112,14 +158,5 @@ public class Restaurante {
             pedidos[i].mostrarPedido();
         }
     }
-
-    // Dependencia:
-    // modelo.Restaurante utiliza vista.ImpresoraRecibos como parámetro.
-    public void imprimirRecibo(Pedido pedido,
-                               ImpresoraRecibos impresora) {
-
-        if (impresora != null) {
-            impresora.imprimirPedido(pedido);
-        }
-    }
 }
+

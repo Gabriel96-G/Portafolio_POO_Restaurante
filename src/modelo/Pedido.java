@@ -31,6 +31,18 @@ public class Pedido implements Totalizable {
         return cantidadDetalles;
     }
 
+
+
+    // Consultar un detalle del pedido por su posición
+    public DetallePedido getDetalle(int indice) {
+        if (indice < 0 || indice >= cantidadDetalles) {
+            return null;
+        }
+
+        return detalles[indice];
+    }
+
+
     // Agregar producto al pedido
     public String agregarProducto(Producto producto, int cantidad) {
 
