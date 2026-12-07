@@ -152,7 +152,7 @@
     <h2>Sistema de Gestión de Pedidos</h2>
 
     <p>
-        Primer Avance del Portafolio de Evidencias
+        Avance Final del Portafolio de Evidencias
         de Programación Orientada a Objetos
     </p>
 
@@ -400,6 +400,48 @@
 
         </div>
 
+        <div class="tarjeta">
+            <h3>Herencia</h3>
+
+            <p>
+                La clase modelo.PedidoConServicio
+                hereda de modelo.Pedido mediante
+                la palabra reservada extends.
+            </p>
+
+            <p>
+                Esta relación permite reutilizar
+                el comportamiento de Pedido y
+                especializar el cálculo del total
+                incorporando un recargo por servicio.
+            </p>
+        </div>
+
+
+    <div class="tarjeta">
+        <h3>Interfaces y polimorfismo</h3>
+
+        <p>
+            La interfaz modelo.Totalizable define
+            el método calcularTotal(), implementado
+            por la clase modelo.Pedido.
+        </p>
+
+        <p>
+            La clase modelo.PedidoConServicio
+            sobrescribe calcularTotal() para
+            aplicar un recargo del 10% por servicio.
+        </p>
+
+        <p>
+            El polimorfismo permite utilizar
+            diferentes tipos de pedidos mediante
+            una referencia de tipo Totalizable,
+            ejecutando el cálculo correspondiente
+            al objeto.
+        </p>
+    </div>
+
     </div>
 
 </section>
@@ -432,6 +474,23 @@
             src="uml/Diagrama_UML_Restaurante.drawio.png"
             alt="Diagrama UML del sistema Sabores de Heredia"
     >
+
+    <h3>Diagrama UML actualizado del proyecto final</h3>
+
+    <p>
+        El diagrama actualizado incluye herencia,
+        interfaces, polimorfismo, arquitectura MVC,
+        patrón DAO, MySQL y excepciones personalizadas.
+    </p>
+
+    <p>
+
+        <a href="uml/Diagrama_UML_Restaurante_ACTUALIZADO.drawio"
+           download="Diagrama_UML_Restaurante_ACTUALIZADO.drawio">
+            Descargar el diagrama UML actualizado
+        </a>
+
+    </p>
 
     <h3>Interpretación del diagrama</h3>
 
@@ -590,9 +649,9 @@
     <h3>Organización del proyecto</h3>
 
     <p>
-        El proyecto contiene once
-        archivos Java organizados
-        en paquetes:
+        El proyecto contiene 15 archivos Java:
+        14 clases y una interfaz, organizados
+        en paquetes según sus responsabilidades.
     </p>
 
 
@@ -602,10 +661,14 @@
         <li>modelo.Producto.java</li>
         <li>modelo.Mesa.java</li>
         <li>modelo.Pedido.java</li>
+        <li>modelo.PedidoConServicio.java</li>
+        <li>modelo.Totalizable.java (interfaz)</li>
         <li>modelo.DetallePedido.java</li>
         <li>vista.ImpresoraRecibos.java</li>
         <li>vista.VistaRestaurante.java</li>
         <li>controlador.ControladorRestaurante.java</li>
+        <li>dao.ConexionBD.java</li>
+        <li>dao.ProductoDAO.java</li>
         <li>excepciones.PedidoInvalidoException.java</li>
         <li>excepciones.PersistenciaException.java</li>
     </ul>
@@ -659,14 +722,85 @@
         de espacio en los arreglos.
     </p>
 
-    <h3>Almacenamiento</h3>
+
+    <h3>Manejo de excepciones personalizadas</h3>
 
     <p>
-        Los datos se mantienen
-        temporalmente en memoria.
-        Esta versión no utiliza
-        bases de datos.
+        El sistema utiliza PedidoInvalidoException
+        para controlar errores relacionados con
+        productos o cantidades no válidas.
     </p>
+
+    <p>
+        También incorpora PersistenciaException
+        para representar problemas durante
+        las operaciones de almacenamiento.
+    </p>
+
+    <p>
+        Las excepciones se gestionan mediante
+        las instrucciones throw, throws
+        y bloques try/catch.
+    </p>
+
+
+    <h3>Arquitectura MVC</h3>
+
+    <p>
+        El sistema utiliza la arquitectura
+        Modelo-Vista-Controlador (MVC)
+        para separar responsabilidades.
+    </p>
+
+    <p>
+        El Modelo contiene las clases del paquete
+        modelo y administra la logica del restaurante.
+    </p>
+
+    <p>
+        La Vista contiene VistaRestaurante
+        e ImpresoraRecibos, encargadas
+        de presentar informacion en consola.
+    </p>
+
+    <p>
+        El Controlador utiliza la clase
+        ControladorRestaurante para coordinar
+        operaciones del sistema y comunicarse
+        con la capa DAO.
+    </p>
+
+
+    <h3>Almacenamiento y persistencia de datos</h3>
+
+    <p>
+        El sistema utiliza MySQL como base de datos
+        para almacenar los productos del restaurante.
+    </p>
+
+    <p>
+        La conexión se realiza mediante JDBC y
+        la clase dao.ConexionBD.
+    </p>
+
+    <p>
+        La clase dao.ProductoDAO implementa el
+        patrón DAO y utiliza PreparedStatement
+        para insertar y actualizar productos.
+    </p>
+
+    <p>
+        El controlador ControladorRestaurante
+        coordina el registro de productos
+        y su almacenamiento en MySQL.
+    </p>
+
+    <p>
+        Los pedidos y las mesas se administran
+        temporalmente en memoria mediante
+        arreglos de objetos.
+    </p>
+
 
     <h3>Herramientas utilizadas</h3>
 
@@ -783,18 +917,20 @@ cantidadDetalles++;</code></pre>
 
     <h2>8. Repositorio de GitHub</h2>
 
+
     <p>
         El código fuente del sistema
-        estará disponible en un
-        repositorio de GitHub.
+        está disponible públicamente
+        en el repositorio de GitHub.
     </p>
 
     <p>
-        El repositorio incluirá
-        las clases Java, el diagrama UML,
+        El repositorio incluye las clases Java,
+        el diagrama UML actualizado,
         la documentación y el complemento
-        visual digital.
+        visual digital del proyecto.
     </p>
+
 
     <p>
         <strong>Enlace al repositorio:</strong>
@@ -822,7 +958,7 @@ cantidadDetalles++;</code></pre>
     </p>
 
     <p>
-        Primer Avance del Portafolio de Evidencias
+        Avance Final del Portafolio de Evidencias
     </p>
 
     <p>
