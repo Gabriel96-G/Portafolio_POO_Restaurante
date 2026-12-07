@@ -1,6 +1,8 @@
 package modelo;
 
-public class Pedido {
+import excepciones.PedidoInvalidoException;
+
+public class Pedido implements Totalizable {
 
     // Atributos
     private int numero;
@@ -49,7 +51,29 @@ public class Pedido {
         return "Producto agregado al pedido.";
     }
 
+
+    // Validar y agregar un producto al pedido.
+    public void agregarProductoValidado(Producto producto, int cantidad)
+            throws PedidoInvalidoException {
+
+        if (producto == null || cantidad <= 0) {
+            throw new PedidoInvalidoException(
+                    "El producto y la cantidad deben ser validos."
+            );
+        }
+
+        if (cantidadDetalles >= detalles.length) {
+            throw new PedidoInvalidoException(
+                    "El pedido alcanzo el limite de productos."
+            );
+        }
+
+        agregarProducto(producto, cantidad);
+    }
+
+
     // Calcular el total
+    @Override
     public double calcularTotal() {
 
         double total = 0;

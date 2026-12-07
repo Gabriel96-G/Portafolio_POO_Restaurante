@@ -9,7 +9,9 @@ import dao.ConexionBD;
 import excepciones.PersistenciaException;
 import java.sql.Connection;
 import java.sql.SQLException;
-
+import excepciones.PedidoInvalidoException;
+import modelo.PedidoConServicio;
+import modelo.Totalizable;
 
 public class Main {
 
@@ -114,6 +116,21 @@ public class Main {
                 controlador.registrarPedido(pedido1)
         );
 
+
+        // Prueba del manejo de una excepción personalizada.
+        try {
+
+            pedido1.agregarProductoValidado(casado, 0);
+
+        } catch (PedidoInvalidoException e) {
+
+            vista.mostrarMensaje(
+                    "Excepcion personalizada controlada: "
+                            + e.getMessage()
+            );
+        }
+
+
         // Crear segundo pedido
         mesa2.ocuparMesa();
 
@@ -165,6 +182,21 @@ public class Main {
                 "Total obtenido pedido 102: ₡"
                         + pedido2.calcularTotal()
         );
+
+
+        // Demostración de herencia y polimorfismo.
+        PedidoConServicio pedido3 =
+                new PedidoConServicio(103, mesa1, 10);
+
+        pedido3.agregarProducto(jugo, 1);
+
+        Totalizable pedidoPolimorfico = pedido3;
+
+        System.out.println(
+                "Total pedido con servicio (10%): ₡"
+                        + pedidoPolimorfico.calcularTotal()
+        );
+
 
         // Liberar mesa
         mesa1.liberarMesa();
