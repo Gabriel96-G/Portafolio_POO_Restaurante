@@ -1,76 +1,296 @@
+# Portafolio de Evidencias — Programación Orientada a Objetos
 
-# Portafolio de Evidencias - Programación Orientada a Objetos
+## Sistema de Gestión de Pedidos — Sabores de Heredia
 
-## Sistema de Gestión de Pedidos - Sabores de Heredia
+**Universidad:** Universidad CENFOTEC  
+**Curso:** SOFT-04/BISOFT-07 — Programación Orientada a Objetos  
+**Período:** C3-2026  
+**Docente:** Romario Salas Cerdas  
+**Proyecto:** Avance final del portafolio de evidencias  
+**Modalidad:** Individual
 
-Proyecto académico de Universidad CENFOTEC desarrollado en Java.
+---
 
-## Objetivo
+## 1. Descripción del proyecto
 
-Aplicar los principios fundamentales de Programación Orientada
-a Objetos mediante un sistema de gestión de pedidos para restaurante.
+Sabores de Heredia es un sistema académico desarrollado en Java para gestionar productos, mesas y pedidos de un restaurante.
 
-## Funcionalidades
+El proyecto permite demostrar los principios y las relaciones fundamentales de la Programación Orientada a Objetos, así como la organización del software mediante una arquitectura por capas, el patrón MVC, el patrón DAO, el manejo de excepciones y la persistencia de datos con MySQL.
 
-- Registrar productos.
-- Registrar mesas.
-- Crear pedidos.
-- Agregar productos y cantidades.
-- Calcular subtotales y totales.
-- Mostrar recibos.
+El sistema funciona mediante la consola de Java y contiene pruebas de ejecución en su clase principal.
+
+## 2. Objetivo general
+
+Desarrollar un sistema de gestión de pedidos para restaurante utilizando los conceptos de Programación Orientada a Objetos, implementando encapsulamiento, abstracción, herencia, polimorfismo, interfaces, relaciones entre clases, manejo de excepciones, MVC, DAO y persistencia mediante JDBC y MySQL.
+
+## 3. Funcionalidades
+
+- Registrar productos en el restaurante.
+- Guardar y actualizar productos en una base de datos MySQL.
+- Registrar mesas y administrar su estado.
+- Crear pedidos y agregar productos con cantidades.
+- Validar productos y cantidades incorrectas.
+- Calcular subtotales y totales de pedidos.
+- Generar recibos de consumo.
 - Liberar mesas.
+- Calcular el total de un pedido con recargo por servicio.
+- Demostrar herencia, interfaces y polimorfismo.
+- Capturar excepciones personalizadas.
+- Ejecutar pruebas funcionales desde `Main.java`.
 
-## Clases Java
+## 4. Organización del código fuente
 
+El proyecto contiene **14 clases y una interfaz Java**, organizadas de la siguiente manera:
 
-- Main
-- modelo.Restaurante
-- modelo.Producto
-- modelo.Mesa
-- modelo.Pedido
-- modelo.DetallePedido
-- vista.ImpresoraRecibos
-- vista.VistaRestaurante
-- controlador.ControladorRestaurante
-- excepciones.PedidoInvalidoException
-- excepciones.PersistenciaException
+### Clase principal
 
+- `src/Main.java`: punto de entrada, creación de objetos y ejecución de pruebas.
 
-## Conceptos aplicados
+### Paquete modelo
 
-- Abstracción: modelado de entidades del restaurante.
-- Encapsulamiento: atributos privados y métodos públicos.
-- Modularidad: responsabilidades separadas por clases.
-- Agregación: modelo.Restaurante con modelo.Producto, modelo.Mesa y modelo.Pedido.
-- Composición: modelo.Pedido con modelo.DetallePedido.
-- Asociación: modelo.Pedido con modelo.Mesa y modelo.DetallePedido con modelo.Producto.
-- Dependencia: modelo.Restaurante utiliza vista.ImpresoraRecibos.
+- `Restaurante.java`: administra las colecciones de productos, mesas y pedidos.
+- `Producto.java`: representa un producto y su precio.
+- `Mesa.java`: administra el estado de ocupación.
+- `Pedido.java`: representa un pedido, administra sus detalles y calcula el total.
+- `PedidoConServicio.java`: especializa un pedido y aplica un porcentaje de servicio.
+- `DetallePedido.java`: representa la cantidad y el subtotal de un producto.
+- `Totalizable.java`: interfaz que define el método `calcularTotal()`.
 
-## Ejecución
+### Paquete vista
 
-1. Abrir el proyecto en IntelliJ IDEA.
+- `VistaRestaurante.java`: presenta mensajes en consola.
+- `ImpresoraRecibos.java`: imprime los recibos de los pedidos.
+
+### Paquete controlador
+
+- `ControladorRestaurante.java`: coordina operaciones del modelo y el guardado de productos.
+
+### Paquete dao
+
+- `ConexionBD.java`: administra la conexión JDBC con MySQL.
+- `ProductoDAO.java`: ejecuta operaciones SQL de guardado y actualización de productos.
+
+### Paquete excepciones
+
+- `PedidoInvalidoException.java`: representa errores de validación de productos y cantidades.
+- `PersistenciaException.java`: representa errores relacionados con la conexión o persistencia de datos.
+
+## 5. Conceptos de Programación Orientada a Objetos
+
+### Abstracción
+
+Las clases representan entidades y operaciones relevantes del restaurante, evitando modelar detalles innecesarios.
+
+Por ejemplo, `Producto` representa un artículo mediante su código, nombre y precio.
+
+### Encapsulamiento
+
+Los atributos de las clases se declaran privados y su acceso se controla mediante constructores y métodos públicos.
+
+Por ejemplo, `Producto` utiliza `setPrecio()` para impedir que se asigne un precio negativo.
+
+### Herencia
+
+La clase `PedidoConServicio` hereda de `Pedido` mediante `extends`, reutilizando los atributos y comportamientos accesibles de la clase padre.
+
+### Polimorfismo
+
+Un objeto `PedidoConServicio` puede utilizarse mediante una referencia de tipo `Totalizable`.
+
+Cuando se ejecuta `calcularTotal()`, Java utiliza la implementación sobrescrita en `PedidoConServicio`.
+
+### Interfaces
+
+`Totalizable` define el contrato `calcularTotal()`.
+
+La clase `Pedido` implementa esta interfaz utilizando `implements`.
+
+### Sobrescritura de métodos
+
+`PedidoConServicio` utiliza `@Override` para redefinir `calcularTotal()` y agregar el recargo de servicio al importe del pedido.
+
+### Agregación
+
+`Restaurante` registra productos, mesas y pedidos que se crean independientemente de la clase que los administra.
+
+### Composición
+
+`Pedido` crea y administra sus objetos `DetallePedido`.
+
+### Asociación
+
+`Pedido` mantiene una referencia a `Mesa`, mientras que `DetallePedido` mantiene una referencia a `Producto`.
+
+### Dependencia
+
+`Restaurante` utiliza `ImpresoraRecibos` como parámetro de un método.
+
+## 6. Arquitectura MVC
+
+El proyecto utiliza una separación básica de responsabilidades mediante MVC:
+
+**Modelo:** clases del paquete `modelo`, encargadas de representar las entidades y la lógica principal del restaurante.
+
+**Vista:** clases del paquete `vista`, encargadas de presentar mensajes y recibos.
+
+**Controlador:** `ControladorRestaurante`, que coordina operaciones de registro y comunicación con la capa de persistencia.
+
+`Main.java` crea los objetos y ejecuta las operaciones del sistema.
+
+## 7. Patrón DAO y persistencia de datos
+
+El sistema incorpora persistencia de productos mediante JDBC y MySQL.
+
+### Componentes
+
+- `ConexionBD`: obtiene una conexión con MySQL.
+- `ProductoDAO`: ejecuta instrucciones SQL mediante `PreparedStatement`.
+- `ControladorRestaurante`: coordina el registro de productos y su almacenamiento.
+
+La conexión utiliza la base de datos `sabores_heredia` y la tabla `productos`.
+
+El guardado utiliza `INSERT ... ON DUPLICATE KEY UPDATE` para insertar productos nuevos o actualizar productos existentes cuando se repite su código.
+
+**Alcance actual:** los productos se almacenan en MySQL. Las colecciones de mesas y pedidos se mantienen en memoria durante la ejecución.
+
+## 8. Configuración de MySQL
+
+Para ejecutar las operaciones de persistencia se requiere:
+
+- MySQL Server instalado y en ejecución.
+- Una base de datos denominada `sabores_heredia`.
+- Una tabla denominada `productos`.
+- El controlador MySQL Connector/J configurado en IntelliJ IDEA.
+
+### Script de preparación
+
+```sql
+CREATE DATABASE IF NOT EXISTS sabores_heredia;
+
+USE sabores_heredia;
+
+CREATE TABLE IF NOT EXISTS productos (
+    codigo INT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    precio DECIMAL(10,2) NOT NULL
+);
+```
+
+### Variables de entorno
+
+La clase `ConexionBD` obtiene las credenciales mediante:
+
+- `DB_USER`: usuario de MySQL.
+- `DB_PASSWORD`: contraseña de MySQL.
+
+Estas variables deben configurarse en **Run → Edit Configurations** de IntelliJ IDEA.
+
+Por seguridad, las credenciales no deben escribirse directamente en el código ni publicarse en GitHub.
+
+## 9. Manejo de excepciones
+
+El proyecto implementa dos tipos de excepciones personalizadas:
+
+**`PedidoInvalidoException`**
+
+Se utiliza cuando un producto es nulo, su cantidad es inválida o se alcanza la capacidad máxima del pedido.
+
+El método `agregarProductoValidado()` utiliza `throw` y `throws`.
+
+La clase `Main` demuestra su captura mediante un bloque `try/catch`.
+
+**`PersistenciaException`**
+
+Se utiliza para representar errores de conexión o almacenamiento en MySQL.
+
+Las operaciones de acceso a datos emplean también `try-with-resources` para cerrar los recursos JDBC.
+
+## 10. Ejecución del proyecto
+
+1. Abrir `Portafolio_POO_Restaurante` en IntelliJ IDEA.
 2. Verificar la configuración del JDK.
-3. Abrir src/Main.java.
-4. Ejecutar el método main.
+3. Confirmar que MySQL Server esté en ejecución.
+4. Ejecutar el script de creación de la base de datos y tabla, si todavía no existen.
+5. Verificar que MySQL Connector/J esté configurado.
+6. Configurar `DB_USER` y `DB_PASSWORD` en las variables de entorno.
+7. Abrir `src/Main.java`.
+8. Ejecutar `Main.main()`.
 
-## Resultados esperados
+## 11. Pruebas funcionales
 
-- Pedido 101: CRC 8200.
-- Pedido 102: CRC 4000.
-- Mesa 1 liberada al finalizar.
+Se realizaron pruebas manuales desde la consola de IntelliJ IDEA.
 
-## Documentación
+| Prueba | Resultado esperado | Resultado observado |
+|---|---|---|
+| Conexión JDBC | Conexión exitosa | Correcto |
+| Registro de productos | Guardado en MySQL | Correcto |
+| Registro de mesas | Dos mesas registradas | Correcto |
+| Pedido 101 | ₡8.200 | ₡8.200 |
+| Pedido 102 | ₡4.000 | ₡4.000 |
+| Cantidad inválida | Rechazo del producto | Correcto |
+| Excepción personalizada | Captura mediante `try/catch` | Correcto |
+| Pedido con servicio del 10 % | ₡1.320 | ₡1.320 |
+| Liberación de mesa | Mesa 1 libre | Correcto |
+| Finalización | Exit code 0 | Correcto |
 
-La carpeta docs contiene el complemento visual y el diagrama UML.
+Estas pruebas verifican las funcionalidades principales; no sustituyen una batería completa de pruebas automatizadas.
 
-## Herramientas
+## 12. Diagrama UML
 
-Java, IntelliJ IDEA, Draw.io, HTML, CSS, Git y GitHub.
+El proyecto contiene diagramas de clases realizados con draw.io.
 
-## Repositorio
+La versión actualizada representa:
 
-https://github.com/Gabriel96-G/Portafolio_POO_Restaurante
+- Las entidades del restaurante.
+- Relaciones de agregación, composición, asociación y dependencia.
+- La interfaz `Totalizable`.
+- La herencia entre `Pedido` y `PedidoConServicio`.
+- Los componentes MVC.
+- Los componentes DAO y MySQL.
+- Las excepciones personalizadas.
 
-## Complemento visual
+**[Abrir diagrama UML actualizado](docs/uml/Diagrama_UML_Restaurante_ACTUALIZADO.drawio)**
 
-https://gabriel96-g.github.io/Portafolio_POO_Restaurante/
+El diagrama original del primer avance se conserva como referencia de la evolución del proyecto.
+
+## 13. Complemento digital
+
+El portafolio cuenta con un complemento visual desarrollado con HTML y CSS.
+
+**[Visitar complemento digital](https://gabriel96-g.github.io/Portafolio_POO_Restaurante/)**
+
+Su propósito es presentar los objetivos del proyecto, los conceptos de POO, las relaciones entre clases, el UML, las funcionalidades y las evidencias del proceso de aprendizaje.
+
+## 14. Tecnologías y herramientas
+
+- Java.
+- IntelliJ IDEA.
+- MySQL Server.
+- MySQL Connector/J.
+- JDBC.
+- Git y GitHub.
+- draw.io / diagrams.net.
+- Mermaid.
+- HTML y CSS.
+
+## 15. Reflexión y aprendizaje
+
+El desarrollo de Sabores de Heredia permitió evolucionar desde un sistema básico de clases y objetos hasta una solución con mayores responsabilidades y componentes diferenciados.
+
+Durante el proceso se aplicaron conceptos de encapsulamiento, abstracción, relaciones entre objetos, herencia, interfaces y polimorfismo.
+
+También se incorporó el manejo de errores mediante excepciones personalizadas, el uso de MVC para organizar responsabilidades y DAO para establecer una separación entre operaciones del sistema y almacenamiento de datos.
+
+La integración con MySQL permitió comprender cómo una aplicación Java puede comunicarse con una base de datos mediante JDBC.
+
+Como oportunidades de mejora, se identifican una mayor separación entre la presentación y el modelo, así como la ampliación de la persistencia hacia pedidos y mesas.
+
+## 16. Repositorio GitHub
+
+**[Portafolio POO — Sabores de Heredia](https://github.com/Gabriel96-G/Portafolio_POO_Restaurante)**
+
+El repositorio conserva el historial de cambios realizados durante el desarrollo, incluyendo la reorganización por paquetes, la integración MVC/DAO/MySQL, la implementación de herencia e interfaces y la actualización de los diagramas UML.
+
+---
+
+**Universidad CENFOTEC — Programación Orientada a Objetos — C3-2026**
