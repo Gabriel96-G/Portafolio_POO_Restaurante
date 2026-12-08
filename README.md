@@ -235,6 +235,15 @@ Se realizaron pruebas manuales desde la consola de IntelliJ IDEA.
 
 Estas pruebas verifican las funcionalidades principales; no sustituyen una batería completa de pruebas automatizadas.
 
+
+### Evidencias de las pruebas funcionales
+
+- [Salida real de ejecución de Java y MySQL](evidencias/salida_terminal_verificada_2026-12-07.txt)
+- [Resumen de las verificaciones funcionales](evidencias/verificaciones.txt)
+- [Script SQL de la base de datos](sql_schema.sql)
+
+Estas evidencias documentan la ejecución del programa, la conexión JDBC, el registro de productos, las validaciones, el manejo de excepciones y los resultados obtenidos.
+
 ## 12. Diagrama UML
 
 El proyecto contiene diagramas de clases realizados con draw.io.
