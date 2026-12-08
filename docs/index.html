@@ -380,9 +380,10 @@
             <h3>Dependencia</h3>
 
             <p>
-                modelo.Restaurante utiliza
-                vista.ImpresoraRecibos cuando
-                necesita mostrar un recibo.
+                ImpresoraRecibos utiliza VistaRestaurante
+                para mostrar la información de los pedidos.
+                Esta dependencia mantiene la presentación
+                dentro de la capa Vista del sistema.
             </p>
 
         </div>
@@ -916,22 +917,27 @@ cantidadProductos++;</code></pre>
 
 cantidadDetalles++;</code></pre>
 
+
     <h3>7.4 Dependencia</h3>
 
     <p>
-        modelo.Restaurante utiliza
-        vista.ImpresoraRecibos como parámetro
-        para imprimir un pedido.
+        La clase ImpresoraRecibos utiliza
+        VistaRestaurante para mostrar los datos
+        de un pedido, manteniendo la presentación
+        separada de las clases del modelo.
     </p>
 
-    <pre><code>public void imprimirRecibo(
-        modelo.Pedido pedido,
-        vista.ImpresoraRecibos impresora) {
+    <pre><code>public void imprimirPedido(Pedido pedido) {
 
-    if (impresora != null) {
-        impresora.imprimirPedido(pedido);
+    if (pedido == null) {
+        System.out.println("No hay pedido para imprimir.");
+    } else {
+        System.out.println("===== RECIBO =====");
+        new VistaRestaurante().mostrarPedido(pedido);
+        System.out.println("==================");
     }
 }</code></pre>
+
 
     <h3>7.5 Cálculo del subtotal</h3>
 
@@ -997,6 +1003,19 @@ cantidadDetalles++;</code></pre>
            target="_blank"
            rel="noopener noreferrer">
             Ver repositorio del proyecto en GitHub
+        </a>
+    </p>
+
+
+    <p>
+        <strong>Documento final del portafolio:</strong>
+    </p>
+
+    <p>
+        <a href="Portafolio_POO_Final_OFICIAL.pdf"
+           target="_blank"
+           rel="noopener noreferrer">
+            Consultar portafolio final en PDF
         </a>
     </p>
 

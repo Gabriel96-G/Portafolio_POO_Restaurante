@@ -97,19 +97,4 @@ public class Pedido implements Totalizable {
         return total;
     }
 
-    // Mostrar los datos del pedido
-    public void mostrarPedido() {
-
-        System.out.println(
-                "Pedido #" + numero + " - Mesa " + mesa.getNumero()
-        );
-
-        for (int i = 0; i < cantidadDetalles; i++) {
-            System.out.println(detalles[i]);
-        }
-
-        System.out.println(
-                "Total del pedido: ₡" + calcularTotal()
-        );
-    }
 }

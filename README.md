@@ -123,7 +123,7 @@ La clase `Pedido` implementa esta interfaz utilizando `implements`.
 
 ### Dependencia
 
-`Restaurante` utiliza `ImpresoraRecibos` como parámetro de un método.
+`ImpresoraRecibos` utiliza `VistaRestaurante` para mostrar la información de los pedidos. Esta dependencia permite mantener la presentación de recibos dentro de la capa Vista, sin incorporar responsabilidades de impresión en las clases del modelo.
 
 ## 6. Arquitectura MVC
 
@@ -290,6 +290,15 @@ Como oportunidades de mejora, se identifican una mayor separación entre la pres
 **[Portafolio POO — Sabores de Heredia](https://github.com/Gabriel96-G/Portafolio_POO_Restaurante)**
 
 El repositorio conserva el historial de cambios realizados durante el desarrollo, incluyendo la reorganización por paquetes, la integración MVC/DAO/MySQL, la implementación de herencia e interfaces y la actualización de los diagramas UML.
+
+
+
+
+### Documento final del portafolio
+
+**[Consultar el portafolio final en PDF](docs/Portafolio_POO_Final_OFICIAL.pdf)**
+
+El documento contiene las evidencias del proyecto, los conceptos de programación orientada a objetos, la arquitectura MVC, el patrón DAO, la persistencia MySQL, los diagramas UML, las pruebas funcionales y la reflexión sobre el aprendizaje.
 
 ---
 

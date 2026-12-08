@@ -1,6 +1,5 @@
 package modelo;
 
-import vista.ImpresoraRecibos;
 
 public class Restaurante {
 
@@ -128,35 +127,5 @@ public class Restaurante {
         return "Pedido registrado correctamente.";
     }
 
-    // Mostrar productos
-    public void mostrarCatalogo() {
-
-        System.out.println("===== MENÚ DE " + nombre + " =====");
-
-        for (int i = 0; i < cantidadProductos; i++) {
-            System.out.println(productos[i]);
-        }
-    }
-
-    // Mostrar mesas
-    public void mostrarMesas() {
-
-        System.out.println("===== MESAS =====");
-
-        for (int i = 0; i < cantidadMesas; i++) {
-            System.out.println(mesas[i]);
-        }
-    }
-
-
-    // Mostrar pedidos
-    public void mostrarPedidos() {
-
-        System.out.println("===== PEDIDOS =====");
-
-        for (int i = 0; i < cantidadPedidos; i++) {
-            pedidos[i].mostrarPedido();
-        }
-    }
 }
 
