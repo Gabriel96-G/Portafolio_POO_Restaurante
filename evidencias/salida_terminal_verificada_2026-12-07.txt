@@ -1,0 +1,46 @@
+
+===== PORTAFOLIO POO: RESTAURANTE =====
+Conexión JDBC con MySQL exitosa.
+Producto registrado correctamente. Guardado en MySQL.
+Producto registrado correctamente. Guardado en MySQL.
+Producto registrado correctamente. Guardado en MySQL.
+Mesa registrada correctamente.
+Mesa registrada correctamente.
+===== MENÚ DE Sabores de Heredia =====
+1 - Hamburguesa - ₡3500.0
+2 - Jugo natural - ₡1200.0
+3 - Casado - ₡4000.0
+Producto agregado al pedido.
+Producto agregado al pedido.
+No se puede agregar: producto o cantidad no válidos.
+Pedido registrado correctamente.
+Excepcion personalizada controlada: El producto y la cantidad deben ser validos.
+Producto agregado al pedido.
+Pedido registrado correctamente.
+===== MESAS =====
+Mesa 1 - Ocupada
+Mesa 2 - Ocupada
+===== PEDIDOS =====
+Pedido #101 - Mesa 1
+Hamburguesa x 2 = ₡7000.0
+Jugo natural x 1 = ₡1200.0
+Total del pedido: ₡8200.0
+Pedido #102 - Mesa 2
+Casado x 1 = ₡4000.0
+Total del pedido: ₡4000.0
+===== RECIBO =====
+Pedido #101 - Mesa 1
+Hamburguesa x 2 = ₡7000.0
+Jugo natural x 1 = ₡1200.0
+Total del pedido: ₡8200.0
+==================
+===== VERIFICACIÓN =====
+Detalles del pedido 101: 2
+Total esperado pedido 101: ₡8200.0
+Total obtenido pedido 101: ₡8200.0
+Total esperado pedido 102: ₡4000.0
+Total obtenido pedido 102: ₡4000.0
+Total pedido con servicio (10%): ₡1320.0
+Estado final de mesa 1: Mesa 1 - Libre
+
+Process finished with exit code 0
