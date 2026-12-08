@@ -1,0 +1,41 @@
+
+PORTAFOLIO POO - SABORES DE HEREDIA
+RESUMEN DE VERIFICACIONES FUNCIONALES
+
+1. Conexion JDBC con MySQL
+Resultado: Conexion exitosa.
+
+2. Registro y persistencia de productos
+Resultado: Tres productos registrados y guardados en MySQL.
+
+3. Consulta de la tabla productos
+Resultado: Consulta SELECT ejecutada correctamente en MySQL Workbench. Se observaron cuatro registros.
+
+4. Registro de mesas
+Resultado: Dos mesas registradas correctamente.
+
+5. Calculo del pedido 101
+Resultado esperado: 8200
+Resultado obtenido: 8200
+
+6. Calculo del pedido 102
+Resultado esperado: 4000
+Resultado obtenido: 4000
+
+7. Validacion de cantidades
+Resultado: El sistema rechazo una cantidad invalida.
+
+8. Excepcion personalizada
+Resultado: PedidoInvalidoException controlada mediante try/catch.
+
+9. Herencia y polimorfismo
+Resultado: PedidoConServicio calculo un total de 1320 con el 10% de servicio.
+
+10. Liberacion de mesa
+Resultado: La mesa 1 finalizo en estado Libre.
+
+11. Finalizacion del programa
+Resultado: Process finished with exit code 0.
+
+TIPO DE PRUEBAS: Manuales.
+ENTORNO: Java, IntelliJ IDEA, JDBC y MySQL.
